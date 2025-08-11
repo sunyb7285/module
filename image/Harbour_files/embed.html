@@ -1,0 +1,84 @@
+
+<!-- saved from url=(0047)https://rive.app/s/6ponBuK9R0yNP_op8OBy4g/embed -->
+<html><div id="in-page-channel-node-id" data-channel-name="in_page_channel_Lcp_uS"></div><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><title>HERO HARBOU</title><script src="./rive.js.download"></script><style type="text/css">html, body, div {
+  margin: 0
+}
+body {
+  min-height: 100vh;
+  background-color: transparent;
+}
+#container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100vh;
+}
+</style></head><body><div id="container"><canvas id="canvas" width="1120" height="420" style="width: 1120px; height: 420px;"></canvas></div><script>const fileUrl = "https://public.rive.app/hosted/104082/86125/6ponBuK9R0yNP_op8OBy4g.riv";
+const artboard = decodeURIComponent("rive%20animation%20hero.svg");
+const animation = decodeURIComponent("Timeline%201");
+const isStateMachine = false;
+const container = document.getElementById('container');
+const canvas = document.getElementById('canvas');
+const width = parseInt('1120');
+const height = parseInt('420');
+
+// Fallback to 0 if no width/height passed.
+const fileAspectRatio = (width / height) || 0;
+
+const params = {
+  src: fileUrl,
+  canvas: canvas,
+  artboard: artboard,
+  autoplay: true,
+  autoBind: true,
+};
+
+if (isStateMachine) {
+  params['stateMachines'] = animation;
+} else {
+  params['animations'] = animation;
+}
+
+const riveAnimation = new rive.Rive(params);
+
+class FakeResizeObserver {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+}
+
+function throttle(f, delay) {
+  let timer = 0;
+  return function(...args) {
+    clearTimeout(timer);
+    timer = setTimeout(() => f.apply(this, args), delay);
+  }
+}
+
+const MyResizeObserver = ResizeObserver || FakeResizeObserver;
+const resizeObserver = new MyResizeObserver(throttle((entries) => {
+  let displayWidth = window.innerWidth;
+  let displayHeight = window.innerHeight;
+
+  if (fileAspectRatio > 0) {
+    const displayAspectRatio = displayWidth / displayHeight;
+    if (fileAspectRatio > displayAspectRatio) {
+      displayHeight = displayWidth / fileAspectRatio;
+    } else {
+      displayWidth = displayHeight * fileAspectRatio;
+    }
+  }
+
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+
+  canvas.width = dpr * displayWidth;
+  canvas.height = dpr * displayHeight;
+  canvas.style.width = displayWidth + 'px';
+  canvas.style.height = displayHeight + 'px';
+
+  riveAnimation.startRendering();
+  riveAnimation.resizeToCanvas();
+}, 16));
+
+resizeObserver.observe(container);</script><script src="chrome-extension://ldinpeekobnhjjdofggfgjlcehhmanlj/inpage.js" id="leather-provider"></script></body></html>

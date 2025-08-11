@@ -1,0 +1,169 @@
+*{
+    padding: 0%;
+    margin: 0%;
+}body{
+    background-color:hsl(115, 100%, 95%);
+
+   
+}
+.nav{
+background-color: rgb(234, 226, 17);
+width: 99.%;
+height: 90px;
+
+
+position: relative;
+
+}
+.logo{
+    width: 150px;
+    height: 99px;
+    position: relative;
+    left: 20px;
+
+}
+ul li{
+    display: inline;
+    list-style: none;
+    padding: 20px;
+   position: relative;
+   bottom: 60px;
+    
+}
+a{
+    text-decoration: none;
+    color: black;
+    
+}
+.nav-links{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+   
+   
+}
+.bt{
+    display: flex;
+justify-content: end;
+align-items: center; 
+position: relative;
+bottom: 80px;
+right: 100px;
+
+}
+button{
+    padding: 13px;
+    border-radius: 10px;
+    width: 120px;
+    background-color: black;
+    color: rgb(234, 226, 18);
+}
+.heading{
+   
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 400px;
+}
+
+.hed{
+    width: 500px;
+    font-size: 5rem;
+}
+.para{
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.we{
+width: 400px;
+}
+.apply{
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    height:100px;
+}
+.bts{
+    width: 550px;
+    height: 50px;
+    color: white;
+}
+.box{
+    width: 800px;
+    height: 600px;
+    border: 1px solid;
+}
+.wee{
+position: relative;
+left: 110px;
+border-radius: 20px;
+   
+}
+.hero{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.hh{
+    width: 500px;
+    height: 20px;
+    font-size: 4rem;
+}
+.hhh{
+    width: 600px;
+    font-size: 1.5rem;
+}
+.herop{
+    display: flex;
+    justify-content: center;
+    align-items: end;
+    height: 350px;
+}
+.gg{
+    background-color: rgb(78, 182, 133);
+            max-width: none;
+        min-height: 480px;
+}
+.image-container {
+    width: 100%;
+    max-width: 658px;
+    margin: 0 auto;
+    overflow: hidden; /* hides edges during scale */
+}
+
+.image-container img {
+    display: block;
+    width: 100%;
+    height: auto;
+
+    /* Animation on load */
+    opacity: 0;
+    transform: scale(1.05);
+    animation: fadeZoomIn 1.5s ease forwards;
+
+    /* Smooth hover effect */
+    transition: transform 0.5s ease;
+}
+.mai{
+    position: relative;
+    left: 200px;
+}
+
+.image-container img:hover {
+    transform: scale(1.1); /* Zoom on hover */
+}
+
+/* Keyframes for entry animation */
+@keyframes fadeZoomIn {
+    0% {
+        opacity: 0;
+        transform: scale(1.05);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
